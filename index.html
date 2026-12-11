@@ -34,7 +34,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 
 /* picker */
 #picker .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:40px 0 20px}
-#picker video{width:100%;aspect-ratio:1;border-radius:var(--r);background:var(--bg);display:block}
+#picker video{width:100%;aspect-ratio:1;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
 #picker h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:12px 0 10px}
 #picker .lead{font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 6px}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 40px}
@@ -45,7 +45,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 .person .sl{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
 
 /* person page */
-#me{padding:28px 0 40px}
+#me{padding-top:28px;padding-bottom:40px}
 .who{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .who h1{font-size:clamp(28px,5vw,40px);margin-top:8px}
 .who p{margin:8px 0 0;font-size:17px;color:var(--muted)}
@@ -84,6 +84,8 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
   .pts li{grid-template-columns:64px 1fr;font-size:15.5px}
   .order .o{min-width:30px;padding:6px 2px}
   .order .o span{display:none}
+  .nm{display:none}
+  .bar .tag{letter-spacing:.14em}
 }
 [hidden]{display:none!important}
 </style>
@@ -91,7 +93,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 <body>
 <header class="bar"><div class="wrap">
   <span class="tag">MEE-360L · Linkage Design</span>
-  <button class="btn small" id="switch" hidden>Not you? Switch person</button>
+  <button class="btn small" id="switch" hidden><span class="nm">Not you? </span>Switch person</button>
 </div></header>
 
 <main>
@@ -169,7 +171,8 @@ const SLIDES = {
     [6,"<b>Printed in PLA</b> on an Elegoo Centauri Carbon, 30% infill. The exploded four-bar video plays."],
     [7,"<b>Fits set in CAD:</b> the arm presses onto the D-shaft; 3.5 mm holes on the 3.1 mm pins."],
     [8,"<b>Iteration 1 bound,</b> so we trimmed it by hand. That is why iteration 2 has clearance at every joint."],
-    [9,"<b>The straight slot only reached 59° at pin 3,</b> so we redrew it as an arc."]]},
+    [9,"<b>The straight slot only reached 59° at pin 3,</b> so we redrew it as an arc."],
+    ["hand","“Jace will walk through the numbers.”"]]},
   6:{title:"Numerical Analysis", img:6, time:"2.5 min", pts:[
     [1,"<b>Ground link:</b> hinge to shaft is 114.96 mm from the measured offsets."],
     [2,"<b>Law of cosines:</b> how far each door pin is from the shaft at any door angle. That set the slot and coupler lengths."],
@@ -178,7 +181,8 @@ const SLIDES = {
     [5,"<b>Grashof:</b> shortest + longest (136.96 mm) is less than the other two (137.67 mm), so the crank turns fully."],
     [6,"<b>It plays with live θ and φ.</b> The four-bar needs 115.5° of motor turn for 90° of door."],
     [7,"<b>Table:</b> the max door angle for each tested setup and the motor turn needed to reach it."],
-    [8,"<b>Curved slot sweep:</b> the door hits 90° after only about 51° of motor turn."]]},
+    [8,"<b>Curved slot sweep:</b> the door hits 90° after only about 51° of motor turn."],
+    ["hand","“Callum will show the test results.”"]]},
   7:{title:"Results", img:7, time:"2 min + demo", pts:[
     ["say","Left side is the test setup: motor on the bench supply, every run filmed, door angle measured from the video frames."],
     [1,"<b>Four-bar row:</b> each photo switches closed to open. Pin 1 reached 111°, pin 2 101°, pin 3 67°."],
@@ -237,11 +241,17 @@ function slideBlock(key){
 function renderMe(k){
   const p = PEOPLE[k];
   const order = ORDER.map(o => `<div class="o ${o.who===k?"mine":""}"><b>${o.s}${o.half?o.half:""}</b><span>${PEOPLE[o.who].name}</span></div>`).join("");
-  let blocks = "", prev = null;
-  p.slides.forEach(s => {
-    const n = parseInt(s);
-    if(prev !== null && n - prev > 1) blocks += `<p class="gap">You sit down here. Come back up when Callum says “Shad will go through the pass and fail results.”</p>`;
-    blocks += slideBlock(s); prev = n;
+  const keyOf = o => o.half ? o.s+o.half : o.s;
+  const idx = p.slides.map(sl => ORDER.findIndex(o => keyOf(o)===String(sl)));
+  let blocks = "";
+  p.slides.forEach((sl,i) => {
+    if(i>0 && idx[i]-idx[i-1]>1){
+      const between = ORDER.slice(idx[i-1]+1, idx[i]);
+      const names = [...new Set(between.map(o=>PEOPLE[o.who].name))].join(", then ");
+      const last = between[between.length-1], hand = SLIDES[keyOf(last)].pts.find(x=>x[0]==="hand");
+      blocks += `<p class="gap">Sit down while ${names} present${names.includes(",")?"":"s"}. Come back up when ${PEOPLE[last.who].name} says ${hand?hand[1]:"your name"}</p>`;
+    }
+    blocks += slideBlock(sl);
   });
   $("#me").innerHTML = `
     <div class="who enter">
@@ -269,6 +279,7 @@ function choose(k){ try{localStorage.setItem("presenter",k)}catch(e){} history.r
 $("#switch").onclick = () => { try{localStorage.removeItem("presenter")}catch(e){} history.replaceState(null,"",location.pathname); show(null); };
 
 renderPicker();
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase(); if(PEOPLE[h]) choose(h);});
 let start = location.hash.slice(1).toLowerCase();
 if(!PEOPLE[start]){ try{ start = localStorage.getItem("presenter") }catch(e){ start = null } }
 show(PEOPLE[start] ? start : null);
