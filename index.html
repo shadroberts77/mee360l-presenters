@@ -150,115 +150,114 @@ const ORDER = [
 /* each step: c = 0 (when the slide opens, no click), a click number, or "end" (after your last click)
    screen = what happens on screen, say = what you say (one bullet per sentence or idea) */
 const SLIDES = {
-  1:{title:"Opening a Door with a Motor", img:1, time:"1.5 min", hand:"First, here is what the two linkages look like on the cabinet.", steps:[
+  1:{title:"Opening a Door with a Motor", img:1, time:"1.5 min", hand:"Let's look at the two linkages on the real cabinet.", steps:[
     {c:0, screen:"Title slide. The four-bar video plays by itself on the right.", say:[
-      "We were asked to open a small cabinet door with a DC motor.",
-      "We had to use a linkage we designed, 3D printed, and tested ourselves."]},
+      "How do you take a motor that only spins in circles, and make it swing a door open and stop?",
+      "That was our challenge, and what you are watching right now is our answer."]},
     {c:1, screen:"“Problem” appears.", say:[
-      "The door has five pin holes.",
-      "Our linkage had to open the door at least 45 degrees from more than one of them."]},
+      "The catch: the door has five pin holes, and our linkage had to swing it open at least 45 degrees from more than one of them."]},
     {c:2, screen:"“Approach” appears.", say:[
-      "We built two different mechanisms: a four-bar and a curved slot.",
-      "We sized them with hand calculations, checked them in SolidWorks, and printed them in PLA."]},
+      "So instead of betting on one idea, we built two: a four-bar and a curved slot.",
+      "We did the math by hand, tested them in SolidWorks, then 3D printed them."]},
     {c:3, screen:"“Result” appears.", say:[
-      "All 30 required trials passed.",
-      "The measured angles landed within about 10 degrees of what our model predicted."]}]},
-  2:{title:"Linkages", img:2, time:"1.5 min", hand:"Shad will show how we modeled these in CAD.", steps:[
+      "Spoiler: all 30 of our required trials passed.",
+      "Our real door angles landed close to our predictions, and we will show you why they came in a little low."]}]},
+  2:{title:"Linkages", img:2, time:"1.5 min", hand:"Shad is going to show how we built these in CAD first.", steps:[
     {c:0, screen:"Photos of both linkages on the cabinet fade in.", say:[
-      "Here are both linkages mounted on the cabinet, at their widest opening."]},
+      "Here are both of them on the cabinet, opened as far as they go."]},
     {c:1, screen:"The four-bar label points at the left photo.", say:[
-      "On the left is the four-bar.",
-      "The crank presses onto the motor's D-shaped shaft, and the coupler connects it to door pin 1.",
-      "Every full turn of the motor opens the door and closes it again."]},
+      "On the left is the four-bar. A short crank spins with the motor, and a bar called the coupler connects it to the door.",
+      "Keep the motor spinning one way and the door opens and closes on every turn, like a windshield wiper."]},
     {c:2, screen:"The curved-slot label points at the right photo.", say:[
-      "On the right is the curved slot.",
-      "An arm on the motor shaft has a curved slot cut into it, and door pin 2 rides in that slot.",
-      "Turning the motor one way opens the door, and reversing it closes the door."]}]},
+      "On the right is the curved slot. A pin on the door rides along a curved track in the arm.",
+      "Spin the motor one way and the door opens; reverse it and it closes.",
+      "Two very different ways to solve the same problem."]}]},
   3:{title:"CAD Models", img:3, time:"2 min", steps:[
     {c:0, screen:"The two SolidWorks models appear.", say:[
-      "These are our real SolidWorks parts: the cabinet, the door with its five pins, the motor shaft, and our printed links.",
-      "We built them from Dean's measured drawing of the cabinet."]},
-    {c:1, screen:"The four-bar model swings in 3D and its dimensions appear.", say:[
-      "The crank is 22 millimeters.",
-      "The coupler has three holes, at 111.85, 106.70, and 95.95 millimeters. Each hole is sized for one door pin.",
-      "The hinge is 114.96 millimeters from the motor shaft. That distance is our ground link."]},
-    {c:2, screen:"The curved-slot model swings and its dimensions appear.", say:[
-      "The slot is an arc with an 85 millimeter radius, and it sweeps 100.5 degrees.",
-      "It is 3.5 millimeters wide, so the 3.1 millimeter pin slides freely."]},
+      "Before we printed anything, we built the whole cabinet in SolidWorks, from the door pins to the motor shaft.",
+      "That let us break things on the computer instead of on the printer."]},
+    {c:1, screen:"The four-bar model swings in 3D. Its dimensions appear on the slide.", say:[
+      "Here is the four-bar. All the dimensions are on screen, so I will point out the one that matters most:",
+      "the crank is tiny, about the width of a quarter, and that small spin is what swings the whole door."]},
+    {c:2, screen:"The curved-slot model swings. Its dimensions appear on the slide.", say:[
+      "And here is the curved slot. The trick is that the slot is a little wider than the pin, so it slides without jamming."]},
     {c:3, screen:"The measured drawing fills the screen.", say:[
-      "This is the hand-measured drawing of the cabinet.",
-      "Every CAD dimension matched it within a tenth of a millimeter, except the pin spacing, which we corrected."]},
-    {c:4, screen:"The drawing goes away.", say:["(Nothing to say. Click to move on.)"]}]},
-  4:{title:"Overview of System", img:4, time:"2 min", hand:"Jace will walk through how we got to these designs.", steps:[
-    {c:0, screen:"Top views of both linkages appear: door at the bottom, motor on the right.", say:[
-      "Here are both designs seen from directly above."]},
+      "Everything started from this: hand measurements of the real cabinet, taken with calipers.",
+      "Our CAD matched it to within a tenth of a millimeter, about the thickness of a sheet of paper."]},
+    {c:4, screen:"The drawing goes away.", say:["(No line here. Click to move on.)"]}]},
+  4:{title:"Overview of System", img:4, time:"2 min", hand:"Jace is going to show how we got to these designs, including what didn't work.", steps:[
+    {c:0, screen:"Top views of both linkages: door at the bottom, motor on the right.", say:[
+      "Now from directly above: door at the bottom, motor on the right."]},
     {c:1, screen:"Labels appear on the four-bar.", say:[
-      "The ground link is the cabinet, 114.96 millimeters. The crank is 22 and the coupler is 111.85.",
-      "The door is the rocker. This is a crank-rocker that meets the Grashof condition, so the crank can turn all the way around."]},
-    {c:2, screen:"The four-bar animation plays. The labels step aside and come back.", say:[
-      "One motor turn opens the door to about 121 degrees and brings it back.",
-      "The door stops where the crank and coupler line up."]},
+      "A four-bar has four links: the cabinet itself, the crank, the coupler, and the door.",
+      "Because of how those lengths compare, the crank can spin all the way around without locking up. That is called the Grashof condition."]},
+    {c:2, screen:"The four-bar animation plays. The labels step aside, then come back.", say:[
+      "Watch the door: one motor turn swings it open past 120 degrees and right back.",
+      "It reverses on its own, with no switch needed."]},
     {c:3, screen:"Labels appear on the curved slot.", say:[
-      "The arm is the input, door pin 2 slides in the 85 millimeter slot, and the door is the output.",
-      "This is an inverted slider-crank."]},
+      "Quick guess before it plays: which one do you think opens the door faster? Give it a second.",
+      "The curved slot works differently: the arm pushes the pin along the slot, and the door has to follow."]},
     {c:4, screen:"The curved-slot animation plays.", say:[
-      "About 64 degrees of motor turn opens the door 110 degrees, much faster than the four-bar.",
-      "Reversing the motor closes it."]}]},
-  "5a":{n:5, title:"Design and Build Process · Design half", img:5, time:"1.5 min", note:"You do clicks 1–5 on this slide, then hand it to Callum.", hand:"Callum will talk about the build.", steps:[
-    {c:0, screen:"The timeline line draws itself.", say:["Here is how we got from the cabinet to a working design."]},
-    {c:1, screen:"“Measure” lights up.", say:["First we measured the cabinet with calipers and made a 2D drawing."]},
+      "If you said the curved slot, you are right. Less than a fifth of a motor turn opens the door 110 degrees.",
+      "The tradeoff: you have to reverse the motor to close it."]}]},
+  "5a":{n:5, title:"Design and Build Process · Design half", img:5, time:"1.5 min", note:"You do clicks 1–5 on this slide, then hand it to Callum.", hand:"Callum will tell you what happened when we actually printed it.", steps:[
+    {c:0, screen:"The timeline line draws itself.", say:["We did not get this right the first time. Here is the path we took."]},
+    {c:1, screen:"“Measure” lights up.", say:["Step one: measure. Calipers and a hand drawing of the cabinet."]},
     {c:2, screen:"“Hand calculations” lights up.", say:[
-      "From that, the hinge is 114.96 millimeters from the motor shaft.",
-      "Each door pin moves 72 to 103 millimeters from the shaft between closed and 45 degrees open. That told us how long the slot and coupler had to be."]},
-    {c:3, screen:"“CAD and virtual test” lights up.", say:["We built the box, motor, and door in SolidWorks so we could test linkages before printing them."]},
-    {c:4, screen:"“Iteration 1” lights up.", say:["Iteration 1 was a straight slot and our first coupler."]},
-    {c:5, screen:"“Iteration 2” lights up.", say:["Iteration 2 is the curved slot and the three-hole coupler, with clearance designed into every joint."]}]},
-  "5b":{n:5, title:"Design and Build Process · Build half", img:5, time:"1.5 min", note:"Jace does clicks 1–5 on this slide first. Your first click is click 6.", hand:"Jace will walk through the numbers.", steps:[
+      "Step two: hand calculations. They told us how far each door pin has to travel, and that set how long the slot and coupler needed to be."]},
+    {c:3, screen:"“CAD and virtual test” lights up.", say:["Step three: build it virtually, so we could test linkages before wasting any plastic."]},
+    {c:4, screen:"“Iteration 1” lights up.", say:["Iteration one: a straight slot and our first coupler. Remember this one, it comes back."]},
+    {c:5, screen:"“Iteration 2” lights up.", say:["Iteration two: a curved slot, and a coupler with three holes, one for each door pin we tested."]}]},
+  "5b":{n:5, title:"Design and Build Process · Build half", img:5, time:"1.5 min", note:"Jace does clicks 1–5 on this slide first. Your first click is click 6.", hand:"So two versions and a lot of trimming later, we had parts that worked. Jace will show you the math behind them.", steps:[
     {c:6, screen:"“Build” and the first bullet appear. The exploded four-bar video plays.", say:[
-      "We printed every part in PLA on an Elegoo Centauri Carbon at 30 percent infill."]},
+      "Everything was 3D printed in PLA. This video shows how the four-bar goes together."]},
     {c:7, screen:"Second bullet appears. The video switches to the curved-slot arm.", say:[
-      "We set the fits in CAD: the arm presses onto the D-shaped motor shaft, and the 3.1 millimeter pins run in 3.5 millimeter holes."]},
+      "We designed the fits right into the parts: the arm presses tight onto the motor shaft, and the pins get a little extra room so they turn freely."]},
     {c:8, screen:"Third bullet appears.", say:[
-      "Iteration 1 bound up, so we trimmed it by hand.",
-      "That is why iteration 2 has clearance at every joint."]},
+      "Our first version did not fit at all. It jammed, and we had to trim it by hand.",
+      "Lesson learned: version two has clearance built into every joint."]},
     {c:9, screen:"Fourth bullet appears.", say:[
-      "The straight slot only opened the door 59 degrees at pin 3, so we redrew it as an arc."]}]},
-  6:{title:"Numerical Analysis", img:6, time:"2.5 min", hand:"Callum will show the test results.", steps:[
-    {c:1, screen:"The ground link equation appears.", say:["From our measurements, the hinge is 114.96 millimeters from the motor shaft."]},
-    {c:2, screen:"The law of cosines appears.", say:["The law of cosines gives how far each door pin is from the shaft at any door angle. That set our slot and coupler lengths."]},
-    {c:3, screen:"The door pin position equation appears.", say:["The pin's position is the hinge point plus the pin's offset, rotated by the door angle phi."]},
+      "And remember that straight slot? It only got the door to 59 degrees on one pin. Bending it into an arc fixed that."]}]},
+  6:{title:"Numerical Analysis", img:6, time:"2.5 min", hand:"That is what the math predicts. Callum will show you what the real door actually did.", steps:[
+    {c:1, screen:"The ground link equation appears.", say:["Everything starts with one number: the distance from the door hinge to the motor shaft. That is our fixed ground link."]},
+    {c:2, screen:"The law of cosines appears.", say:["The law of cosines tells us how far a door pin is from the motor at any door angle. That is what sized the coupler and the slot."]},
+    {c:3, screen:"The door pin position equation appears.", say:["To track a pin, we rotate it around the hinge as the door opens."]},
     {c:4, screen:"Both loop closure equations appear.", say:[
-      "For the four-bar, the coupler length is fixed, so for each motor angle theta we solve for the door angle phi.",
-      "For the curved slot, the pin has to stay 85 millimeters from the slot's center."]},
-    {c:5, screen:"The Grashof check appears.", say:["Shortest plus longest link is 136.96, less than the other two at 137.67, so the crank can make full turns."]},
-    {c:6, screen:"The model plays with live θ and φ readouts.", say:["The four-bar needs 115.5 degrees of motor turn to open the door 90 degrees."]},
-    {c:7, screen:"The results table appears.", say:["This table shows the maximum door angle for each setup we tested, and how far the motor turns to get there."]},
-    {c:8, screen:"The curved-slot model plays.", say:["The curved slot opens the door 90 degrees after only about 51 degrees of motor turn."]}]},
-  7:{title:"Results", img:7, time:"2 min + demo", hand:"Shad will go through the pass and fail results.", steps:[
+      "Loop closure is the key idea: the links have to stay connected, so every motor angle gives exactly one door angle.",
+      "This is the standard method from Norton's Design of Machinery, and we solved it for every position."]},
+    {c:5, screen:"The Grashof check appears.", say:["The Grashof check: shortest plus longest has to be less than the other two. Ours passes by less than a millimeter, so it is close, but the crank spins all the way around."]},
+    {c:6, screen:"The model plays with live θ and φ readouts.", say:["Watch the readout: to open the door 90 degrees, the four-bar needs about a third of a motor turn."]},
+    {c:7, screen:"The results table appears.", say:["This table covers every setup we tested: how far the door opens, and how much motor turn it takes."]},
+    {c:8, screen:"The curved-slot model plays.", say:["The curved slot reaches 90 degrees with less than half that motor turn."]}]},
+  7:{title:"Results", img:7, time:"2 min + demo", hand:"So every pin cleared 45 degrees. Shad will show you how all 30 trials stacked up against our predictions.", steps:[
     {c:0, screen:"Test setup photo on the left, six closed-door photos on the right.", say:[
-      "We ran the motor from the bench power supply and filmed every run.",
-      "We measured the door angle from the video frames."]},
-    {c:1, screen:"Top row switches to open and the angles pop up.", say:["With the four-bar, pin 1 reached 111 degrees, pin 2 reached 101, and pin 3 reached 67."]},
-    {c:2, screen:"Bottom row switches to open and the angles pop up.", say:["With the curved slot, pin 2 reached 103 degrees, pin 3 reached 87, and pin 4 reached 77."]},
-    {c:"end", screen:"Nothing changes on the slide.", say:["Show the curved slot opening the door live on the cabinet."]}]},
-  8:{title:"Table of Results", img:8, time:"2 min", hand:"Dean will close with our references.", steps:[
-    {c:1, screen:"The pass grid fills row by row.", say:["We tested six setups, five trials each, and every trial opened the door past 45 degrees."]},
-    {c:2, screen:"The extra row appears.", say:["We also ran an extra four-bar setup on pin 3 with hole 2, and it passed 5 of 5."]},
-    {c:3, screen:"The 30 / 30 total appears.", say:["That is 30 of 30 required trials passed, plus 5 extra."]},
+      "Here is how we tested: motor on a bench power supply, every run filmed, and the door angle measured frame by frame."]},
+    {c:1, screen:"Top row switches to open and the angles pop up.", say:[
+      "First the four-bar. Pin 1 swung the door all the way to 111 degrees.",
+      "Pin 3 was the weakest, and it still cleared 45 easily."]},
+    {c:2, screen:"Bottom row switches to open and the angles pop up.", say:[
+      "Now the curved slot. Every pin cleared 45 degrees, and pin 2 reached 103."]},
+    {c:"demo", screen:"Nothing changes on the slide. Run the curved slot on the real cabinet.", say:[
+      "You don't have to take our word for it. Watch the pin slide along the arc as the door opens.",
+      "(Run the demo and let it play quietly.)",
+      "Same motor, same door, and the curved slot gets it open with just a small turn."]}]},
+  8:{title:"Table of Results", img:8, time:"2 min", hand:"Dean will wrap us up.", steps:[
+    {c:1, screen:"The pass grid fills row by row.", say:["Every setup, five trials each. A check means the door opened past 45 degrees."]},
+    {c:2, screen:"The extra row appears.", say:["We even ran one extra setup just to be sure. Also five for five."]},
+    {c:3, screen:"The 30 / 30 total appears.", say:["That is 30 for 30. Not one failed run."]},
     {c:4, screen:"The bar chart builds.", say:[
-      "The faded bars are our model and the solid bars are what we measured.",
-      "Every result is within about 10 degrees of the model, and most came in a little low."]},
-    {c:5, screen:"First explanation line appears.", say:["Nothing bound up, and no run needed a reset."]},
-    {c:6, screen:"Second explanation line appears.", say:["They ran low because each joint has about 0.4 millimeters of clearance, and the parts flex a little. That gets taken up before the door starts moving."]},
-    {c:7, screen:"Third explanation line appears.", say:["Two setups never close all the way, which the model predicted: four-bar pin 2 rests near 13 degrees, and curved-slot pin 4 near 6 degrees."]}]},
+      "Here is prediction versus reality: the faded bars are our model, the solid bars are what we measured.",
+      "We were close, within about 10 degrees, and mostly a little low."]},
+    {c:5, screen:"First explanation line appears.", say:["Nothing jammed, and we never had to reset a run."]},
+    {c:6, screen:"Second explanation line appears.", say:["Why low? Every joint has a little slack and the plastic flexes, kind of like slack in a bike chain. The motor takes that up before the door starts moving."]},
+    {c:7, screen:"Third explanation line appears.", say:["And two setups never close all the way. That was no surprise: our model predicted it, and the measurements agree.",
+      "So we met the requirement every single time, and our model was close enough to design with."]}]},
   9:{title:"References and Resources", img:9, time:"1 min", steps:[
     {c:0, screen:"Resources and references appear. The closing video plays by itself.", say:[
-      "We used SolidWorks for every part and our virtual tests.",
-      "We used Python for the calculations and for measuring angles from the videos.",
-      "We built and tested on the Elegoo printer and a bench power supply, and made these animations in Blender.",
-      "Our full reports, videos, and CAD files are in our team folder.",
-      "Our sources were dynamics and machine-design textbooks, the ISO standards for fits and 3D printing, and Dr. Prigge's project notes."]},
-    {c:1, screen:"“Thank you. Questions?” appears.", say:["Thank you. Are there any questions?"]}]}
+      "None of this works without the right tools: SolidWorks to design and test, Python to crunch the numbers and measure the videos, a 3D printer to build, and Blender for these animations.",
+      "Our methods come from the dynamics and machine-design textbooks listed here, plus the ISO standards for fits and 3D printing.",
+      "So back to the question we started with: a motor that only spins in circles, two linkages, and 30 out of 30 doors opened."]},
+    {c:1, screen:"“Thank you. Questions?” appears.", say:["Thank you. We are happy to take any questions."]}]}
 };
 
 const HOW = [
@@ -266,7 +265,7 @@ const HOW = [
   "Use the PowerPoint desktop app if you can (<b>Open in app</b> or download). The 3D models and videos play best there.",
   "Each <b>Click</b> box below is one press of the right arrow or the clicker. Let each animation finish before the next one.",
   "Videos start on their own. Do not click to start them.",
-  "Each box shows what changes <b>on screen</b>, then what to <b>say</b>. Say it in your own words; you do not need to read it exactly.",
+  "Each box shows what changes <b>on screen</b>, then what to <b>say</b>. Say it in your own words and look at the audience, not the screen. The exact numbers are on the slides, so you do not need to read them out.",
   "Finish with your hand-off line so the next person knows to step up. The same notes are under each slide in the deck."
 ];
 
@@ -283,8 +282,8 @@ function renderPicker(){
 function slideBlock(key){
   const d = SLIDES[key], n = d.n || key;
   const steps = d.steps.map(st => {
-    const lab = st.c===0 ? "When the slide opens" : st.c==="end" ? "After your last click" : "Click "+st.c;
-    return `<li class="step"><div class="sh"><span class="badge ${st.c===0||st.c==="end"?"open":""}">${lab}</span><span class="scr">${st.screen}</span></div>
+    const lab = st.c===0 ? "When the slide opens" : st.c==="demo" ? "Live demo" : st.c==="end" ? "After your last click" : "Click "+st.c;
+    return `<li class="step"><div class="sh"><span class="badge ${st.c===0||st.c==="end"||st.c==="demo"?"open":""}">${lab}</span><span class="scr">${st.screen}</span></div>
       <div class="say"><span class="lbl">Say</span><ul>${st.say.map(x=>`<li>${x}</li>`).join("")}</ul></div></li>`;
   }).join("");
   const hand = d.hand ? `<li class="step hand"><div class="sh"><span class="badge amber">Hand off</span></div><div class="say"><span class="lbl">Say</span><ul><li>“${d.hand}”</li></ul></div></li>` : "";
