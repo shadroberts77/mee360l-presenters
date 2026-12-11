@@ -80,6 +80,19 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 .say ul{margin:0;padding-left:18px;list-style:disc}
 .say li{font-size:17px;line-height:1.45;margin:3px 0}
 .say li::marker{color:var(--amber)}
+.say{position:relative}
+.edit-btn{position:absolute;top:10px;right:10px;font:600 12px var(--font);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:7px;padding:4px 9px;cursor:pointer;transition:color .15s ease-out,border-color .15s ease-out}
+.edit-btn:hover{color:var(--text);border-color:var(--teal)}
+.say ul{padding-right:52px}
+.edited{grid-column:2;font-size:12.5px;color:var(--teal);margin-top:6px}
+.editor{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.editor textarea{width:100%;min-height:130px;resize:vertical;background:var(--bg);color:var(--text);border:1px solid var(--teal);border-radius:8px;padding:10px 12px;font:16px/1.45 var(--font)}
+.editor .hint{font-size:12.5px;color:var(--muted)}
+.editor .row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.ghost{background:transparent}
+.btn.warn{background:transparent;border-color:rgba(255,176,32,.5);color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.err{border-color:#F85149;color:#ffb3ad}
 .step.hand{border-color:rgba(255,176,32,.45)}
 .step.hand .sh{border-bottom:0;padding-bottom:0;background:transparent}
 .note{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--amber);padding:4px 0 4px 12px}
@@ -130,6 +143,9 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
 <footer class="foot"><div class="wrap"><span>MEE-360L Dynamics Lab · Linkage Design Project</span><span id="pg"></span></div></footer>
 
 <script>
+const API = "https://script.google.com/macros/s/AKfycbzeUQThOlZNSq2aUC_IhR0P89DxckMUg7w6ISP77nQ69-nqOANO0csv22xC85CmFvtSmg/exec";
+let EDITS = {}, CURRENT = null;
+const escH = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const DECK = "https://mygcuedu6961-my.sharepoint.com/:p:/g/personal/sroberts95_my_gcu_edu/IQCIXZ9_L5p1Qq_0ZnnbLYyKAfIpEO8kNKuEyrRb2VHBCRk";
 
 const PEOPLE = {
@@ -265,7 +281,7 @@ const HOW = [
   "Use the PowerPoint desktop app if you can (<b>Open in app</b> or download). The 3D models and videos play best there.",
   "Each <b>Click</b> box below is one press of the right arrow or the clicker. Let each animation finish before the next one.",
   "Videos start on their own. Do not click to start them.",
-  "Each box shows what changes <b>on screen</b>, then what to <b>say</b>. Say it in your own words and look at the audience, not the screen. The exact numbers are on the slides, so you do not need to read them out.",
+  "Each box shows what changes <b>on screen</b>, then what to <b>say</b>. Say it in your own words and look at the audience, not the screen. The exact numbers are on the slides, so you do not need to read them out. Want to change a line? Press <b>Edit</b> on any box; your change saves for the whole team.",
   "Finish with your hand-off line so the next person knows to step up. The same notes are under each slide in the deck."
 ];
 
@@ -279,20 +295,83 @@ function renderPicker(){
   $("#people").onclick = e => { const b = e.target.closest(".person"); if(b) choose(b.dataset.k); };
 }
 
+function sayBox(k, orig){
+  const ed = EDITS[k];
+  const items = ed ? ed.say.map(escH) : orig;
+  const when = ed ? new Date(ed.at).toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"}) : "";
+  return `<div class="say" data-key="${k}"><span class="lbl">Say</span><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>
+    ${ed ? `<div class="edited">Edited by ${escH(ed.by)} · ${when}</div>` : ""}
+    <button class="edit-btn" data-edit="${k}" aria-label="Edit these talking points">Edit</button></div>`;
+}
+const handText = key => EDITS[key+"|hand"] ? escH(EDITS[key+"|hand"].say.join(" ").replace(/^["“]+|["”]+$/g,"")) : SLIDES[key].hand;
+
 function slideBlock(key){
   const d = SLIDES[key], n = d.n || key;
-  const steps = d.steps.map(st => {
+  const steps = d.steps.map((st,i) => {
     const lab = st.c===0 ? "When the slide opens" : st.c==="demo" ? "Live demo" : st.c==="end" ? "After your last click" : "Click "+st.c;
     return `<li class="step"><div class="sh"><span class="badge ${st.c===0||st.c==="end"||st.c==="demo"?"open":""}">${lab}</span><span class="scr">${st.screen}</span></div>
-      <div class="say"><span class="lbl">Say</span><ul>${st.say.map(x=>`<li>${x}</li>`).join("")}</ul></div></li>`;
+      ${sayBox(key+"|"+i, st.say)}</li>`;
   }).join("");
-  const hand = d.hand ? `<li class="step hand"><div class="sh"><span class="badge amber">Hand off</span></div><div class="say"><span class="lbl">Say</span><ul><li>“${d.hand}”</li></ul></div></li>` : "";
+  const hand = d.hand ? `<li class="step hand"><div class="sh"><span class="badge amber">Hand off</span></div>${sayBox(key+"|hand", ["“"+d.hand+"”"])}</li>` : "";
   return `<article class="slide">
     <div class="pic"><a href="img/slide${d.img}.jpg" target="_blank" rel="noopener"><img src="img/slide${d.img}.jpg" alt="Slide ${n}: ${d.title}" loading="lazy"></a>
       <div class="kicker" style="margin-top:14px">Slide ${n} of 9 · ${d.time}</div><h3>${d.title}</h3>
       ${d.note ? `<div class="note">${d.note}</div>` : ""}</div>
     <ol class="steps">${steps}${hand}</ol></article>`;
 }
+
+/* ---------- shared editing ---------- */
+const plain = h => { const t = document.createElement("div"); t.innerHTML = h; return t.textContent.replace(/^“|”$/g, ""); };
+function origSay(k){
+  const [sk, i] = k.split("|");
+  return i === "hand" ? [SLIDES[sk].hand] : SLIDES[sk].steps[+i].say.map(plain);
+}
+function toast(msg, err){
+  let t = document.querySelector(".toast"); if(!t){ t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.toggle("err", !!err); t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, err ? 6000 : 2500);
+}
+async function api(body){
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+  try{
+    const r = body ? await fetch(API, {method:"POST", body:JSON.stringify(body), headers:{"Content-Type":"text/plain;charset=utf-8"}, signal:ctl.signal})
+                   : await fetch(API + "?t=" + Date.now(), {signal:ctl.signal});
+    const j = await r.json(); if(!j.ok) throw new Error(j.error || "failed");
+    return j.edits || {};
+  } finally { clearTimeout(tm); }
+}
+const editing = () => !!document.querySelector(".editor");
+function rerender(){ if(CURRENT && !editing()){ const y = scrollY; renderMe(CURRENT); scrollTo(0, y); } }
+async function refresh(){
+  if(!API.startsWith("https") || editing()) return;
+  try{ const e = await api(); if(JSON.stringify(e) !== JSON.stringify(EDITS)){ EDITS = e; rerender(); } }catch(err){}
+}
+function openEditor(box){
+  if(editing()) document.querySelector(".editor .cancel").click();
+  const k = box.dataset.key, cur = EDITS[k] ? EDITS[k].say : origSay(k);
+  box.dataset.html = box.innerHTML;
+  box.innerHTML = `<div class="editor"><label class="hint" for="ta">One talking point per line. Saving changes it for the whole team.</label>
+    <textarea id="ta">${escH(cur.join("\n"))}</textarea>
+    <div class="row"><button class="btn primary small save">Save for everyone</button><button class="btn ghost small cancel">Cancel</button>
+    ${EDITS[k] ? `<button class="btn warn small restore">Restore original</button>` : ""}</div></div>`;
+  const ta = box.querySelector("textarea"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  box.querySelector(".cancel").onclick = () => { box.innerHTML = box.dataset.html; };
+  const send = async (action, btn) => {
+    const say = ta.value.split("\n").map(x => x.trim()).filter(Boolean);
+    if(action === "save" && !say.length){ toast("Write at least one talking point, or press Restore original.", true); return; }
+    btn.disabled = true; btn.textContent = "Saving…";
+    try{
+      EDITS = await api({key:k, action, say, by: PEOPLE[CURRENT].name});
+      box.innerHTML = ""; rerender(); toast(action === "save" ? "Saved. Everyone will see this." : "Original talking points restored.");
+    }catch(err){
+      btn.disabled = false; btn.textContent = action === "save" ? "Save for everyone" : "Restore original";
+      toast("Couldn't save. Check your internet and try again.", true);
+    }
+  };
+  box.querySelector(".save").onclick = e => send("save", e.currentTarget);
+  const rs = box.querySelector(".restore"); if(rs) rs.onclick = e => send("restore", e.currentTarget);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if(b) openEditor(b.closest(".say")); });
 
 function renderMe(k){
   const p = PEOPLE[k];
@@ -301,14 +380,14 @@ function renderMe(k){
   const idx = p.slides.map(sl => ORDER.findIndex(o => keyOf(o)===String(sl)));
   let blocks = "";
   if(idx[0]>0){
-    const pv = ORDER[idx[0]-1], h = SLIDES[keyOf(pv)].hand;
+    const pv = ORDER[idx[0]-1], h = handText(keyOf(pv));
     blocks += `<p class="gap">Your cue to come up: ${PEOPLE[pv.who].name} says “${h}”</p>`;
   }
   p.slides.forEach((sl,i) => {
     if(i>0 && idx[i]-idx[i-1]>1){
       const between = ORDER.slice(idx[i-1]+1, idx[i]);
       const names = [...new Set(between.map(o=>PEOPLE[o.who].name))].join(", then ");
-      const last = between[between.length-1], hand = SLIDES[keyOf(last)].hand;
+      const last = between[between.length-1], hand = handText(keyOf(last));
       blocks += `<p class="gap">Sit down while ${names} present${names.includes(",")?"":"s"}. Come back up when ${PEOPLE[last.who].name} says ${hand?"“"+hand+"”":"your name"}</p>`;
     }
     blocks += slideBlock(sl);
@@ -332,6 +411,7 @@ function renderMe(k){
 function show(k){
   const ok = k && PEOPLE[k];
   $("#picker").hidden = !!ok; $("#me").hidden = !ok; $("#switch").hidden = !ok;
+  CURRENT = ok ? k : null;
   if(ok){ renderMe(k); } else { document.querySelector(".foot").style.setProperty("--p","0%"); $("#pg").textContent=""; }
   window.scrollTo(0,0);
 }
@@ -339,6 +419,7 @@ function choose(k){ try{localStorage.setItem("presenter",k)}catch(e){} history.r
 $("#switch").onclick = () => { try{localStorage.removeItem("presenter")}catch(e){} history.replaceState(null,"",location.pathname); show(null); };
 
 renderPicker();
+refresh(); setInterval(refresh, 30000); document.addEventListener("visibilitychange", () => { if(!document.hidden) refresh(); });
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase(); if(PEOPLE[h]) choose(h);});
 let start = location.hash.slice(1).toLowerCase();
 if(!PEOPLE[start]){ try{ start = localStorage.getItem("presenter") }catch(e){ start = null } }
