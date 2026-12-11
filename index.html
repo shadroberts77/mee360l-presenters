@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1116">
+<title>MEE-360L Linkage Presentation · Presenter Guide</title>
+<style>
+:root{
+  --bg:#0E1116; --panel:#161B22; --line:#2A313C; --text:#E6EDF3; --muted:#8B96A3;
+  --teal:#2EC4B6; --amber:#FFB020;
+  --r:12px; --font:"Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+.kicker{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
+
+/* top bar */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.bar .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font:600 15px var(--font);border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;text-decoration:none;transition:border-color .18s ease-out,background .18s ease-out,transform .12s ease-out}
+.btn:hover{border-color:var(--teal)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#06231F}
+.btn.primary:hover{background:#45d3c6}
+.btn.small{padding:8px 12px;font-size:13px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* picker */
+#picker .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:40px 0 20px}
+#picker video{width:100%;aspect-ratio:1;border-radius:var(--r);background:var(--bg);display:block}
+#picker h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:12px 0 10px}
+#picker .lead{font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 6px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 40px}
+.person{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;cursor:pointer;color:var(--text);font-family:var(--font);transition:border-color .18s ease-out,transform .18s ease-out}
+.person:hover{border-color:var(--teal);transform:translateY(-2px)}
+.person .n{font-size:20px;font-weight:700}
+.person .s{font-size:13px;color:var(--muted);margin-top:4px}
+.person .sl{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+
+/* person page */
+#me{padding:28px 0 40px}
+.who{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.who h1{font-size:clamp(28px,5vw,40px);margin-top:8px}
+.who p{margin:8px 0 0;font-size:17px;color:var(--muted)}
+.order{display:flex;gap:6px;margin:0 0 26px;flex-wrap:wrap}
+.order .o{flex:1 1 0;min-width:52px;border-radius:8px;padding:8px 6px;text-align:center;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.order .o b{display:block;font-size:16px;color:var(--text)}
+.order .o.mine{border-color:var(--amber);color:var(--amber)}
+.order .o.mine b{color:var(--amber)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.how h2{font-size:19px;margin-bottom:12px}
+.how ol{margin:0;padding-left:22px;line-height:1.55;font-size:16px}
+.how li{margin:4px 0}
+.how li::marker{color:var(--teal);font-weight:700}
+.slide{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.slide img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.slide h3{font-size:22px;margin:6px 0 4px}
+.slide .meta{font-size:14px;color:var(--muted);margin-bottom:12px}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.pts li:first-child{border-top:0}
+.pts .c{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--teal);padding-top:4px}
+.pts .c.say{color:var(--muted)}
+.pts .c.hand{color:var(--amber)}
+.note{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--amber);padding:4px 0 4px 12px}
+.gap{margin:22px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.foot{margin-top:auto;border-top:1px solid var(--line);position:relative}
+.foot::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:var(--p,0%);background:var(--teal);transition:width .4s ease-out}
+.foot .wrap{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.enter{animation:in .25s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:720px){
+  #picker .hero{grid-template-columns:1fr;padding-top:24px}
+  #picker video{max-width:300px;margin:0 auto;order:-1}
+  .slide{grid-template-columns:1fr}
+  .pts li{grid-template-columns:64px 1fr;font-size:15.5px}
+  .order .o{min-width:30px;padding:6px 2px}
+  .order .o span{display:none}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <span class="tag">MEE-360L · Linkage Design</span>
+  <button class="btn small" id="switch" hidden>Not you? Switch person</button>
+</div></header>
+
+<main>
+  <section id="picker" class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Presenter guide · December 14, 2026</div>
+        <h1>Opening a Door with a Motor</h1>
+        <p class="lead">Tap your name to see which slides you present, what to say on each click, and the link to the slideshow.</p>
+      </div>
+      <video src="img/hero.mp4" autoplay muted loop playsinline aria-label="Four-bar linkage opening the cabinet door"></video>
+    </div>
+    <div class="kicker" style="margin-bottom:10px">Who are you?</div>
+    <div class="people" id="people"></div>
+  </section>
+
+  <section id="me" class="wrap" hidden></section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>MEE-360L Dynamics Lab · Linkage Design Project</span><span id="pg"></span></div></footer>
+
+<script>
+const DECK = "https://mygcuedu6961-my.sharepoint.com/:p:/g/personal/sroberts95_my_gcu_edu/IQCIXZ9_L5p1Qq_0ZnnbLYyKAfIpEO8kNKuEyrRb2VHBCRk";
+
+const PEOPLE = {
+  braedyn:{name:"Braedyn", full:"Braedyn Berg", role:"You open the presentation.", slides:[1,2], when:"First, right at the start", time:"about 3 minutes"},
+  shad:{name:"Shad", full:"Shad Roberts", role:"You cover the CAD models and the system overview, then come back for the results table.", slides:[3,4,8], when:"Second (after Braedyn), and again after Callum", time:"about 6 minutes in two parts"},
+  jace:{name:"Jace", full:"Jace Huerter", role:"You cover the design process and the numbers.", slides:["5a",6], when:"Third, after Shad", time:"about 4 minutes"},
+  callum:{name:"Callum", full:"Callum Schilperoort", role:"You cover the build, the results photos, and the live demo.", slides:["5b",7], when:"After Jace, on the second half of slide 5", time:"about 3.5 minutes plus the demo"},
+  dean:{name:"Dean", full:"Dean S Savannah", role:"You close the presentation and take questions.", slides:[9], when:"Last, after Shad's results table", time:"about 1 minute plus questions"}
+};
+
+/* run order for the strip at the top of each page */
+const ORDER = [
+  {s:"1",who:"braedyn"},{s:"2",who:"braedyn"},{s:"3",who:"shad"},{s:"4",who:"shad"},
+  {s:"5",who:"jace",half:"a"},{s:"5",who:"callum",half:"b"},{s:"6",who:"jace"},{s:"7",who:"callum"},
+  {s:"8",who:"shad"},{s:"9",who:"dean"}
+];
+
+/* c: "say" (no click), a number (click), or "hand" (hand-off line) */
+const SLIDES = {
+  1:{title:"Opening a Door with a Motor", img:1, time:"1.5 min", pts:[
+    ["say","The video plays by itself. Open with: “We were asked to open a small cabinet door with a DC motor, using a linkage we designed, printed, and tested ourselves.”"],
+    [1,"<b>Problem:</b> the door has five pin holes. The linkage had to open it at least 45° from more than one of them."],
+    [2,"<b>Approach:</b> we built two mechanisms, a four-bar and a curved slot. Sized with hand calculations, checked in SolidWorks, printed in PLA."],
+    [3,"<b>Result:</b> all 30 required trials passed, and the measured angles landed within about 10° of the model."],
+    ["hand","“First, here is what the two linkages look like on the cabinet.”"]]},
+  2:{title:"Linkages", img:2, time:"1.5 min", pts:[
+    ["say","Both linkages are shown on the cabinet at their widest opening."],
+    [1,"<b>Four-bar (left):</b> the crank presses onto the motor's D-shaft and the coupler connects it to door pin 1. Each motor turn opens the door and closes it again."],
+    [2,"<b>Curved slot (right):</b> an arm on the motor shaft has a curved slot, and door pin 2 rides in it. Motor one way opens the door; reverse it to close."],
+    ["hand","“Shad will show how we modeled these in CAD.”"]]},
+  3:{title:"CAD Models", img:3, time:"2 min", pts:[
+    ["say","These are the real SolidWorks parts, built from Dean's measured drawing of the cabinet."],
+    [1,"<b>Four-bar swings in 3D.</b> 22 mm crank, coupler holes of 111.85, 106.70 and 95.95 mm (hole n fits door pin n), and 114.96 mm from hinge to motor shaft: the ground link."],
+    [2,"<b>Curved slot swings.</b> An 85 mm radius arc, centered 52.5 mm from the shaft, sweeping 100.5°. 3.5 mm wide so the 3.1 mm pin slides freely."],
+    [3,"<b>The measured drawing fills the screen.</b> CAD matched it within 0.1 mm, except the pin spacing, which we corrected."],
+    [4,"The drawing goes away and the models are back."]]},
+  4:{title:"Overview of System", img:4, time:"2 min", pts:[
+    ["say","Both designs seen from above: door at the bottom, motor on the right."],
+    [1,"<b>Four-bar labels:</b> ground 114.96 mm, crank 22 mm, coupler 111.85 mm, the door is the rocker. A Grashof crank-rocker, so the crank turns all the way around."],
+    [2,"<b>It plays:</b> one motor turn opens the door to about 121° and back. The stops are the dead centers, where crank and coupler line up."],
+    [3,"<b>Curved-slot labels:</b> the arm is the input, door pin 2 slides in the 85 mm slot, the door is the output. An inverted slider-crank."],
+    [4,"<b>It plays:</b> about 64° of motor turn opens the door 110°, much faster than the four-bar. Reverse to close."],
+    ["hand","“Jace will walk through how we got to these designs.”"]]},
+  "5a":{n:5, title:"Design and Build Process · Design half", img:5, time:"1.5 min", note:"You do clicks 1–5 on this slide, then hand it to Callum.", pts:[
+    ["say","The timeline line draws itself when the slide opens."],
+    [1,"<b>Measure:</b> caliper measurements and a 2D drawing of the cabinet."],
+    [2,"<b>Hand calculations:</b> hinge to shaft is 114.96 mm; each door pin moves 72 to 103 mm from the shaft between closed and 45° open. That sized the slot and coupler."],
+    [3,"<b>CAD and virtual test:</b> box, motor and door assembled in SolidWorks so we could try linkages before printing."],
+    [4,"<b>Iteration 1:</b> the first straight slot and coupler."],
+    [5,"<b>Iteration 2:</b> the curved slot and the three-hole coupler, with clearance designed in."],
+    ["hand","“Callum will talk about the build.”"]]},
+  "5b":{n:5, title:"Design and Build Process · Build half", img:5, time:"1.5 min", note:"Jace does clicks 1–5 on this slide first. Your first click is click 6.", pts:[
+    [6,"<b>Printed in PLA</b> on an Elegoo Centauri Carbon, 30% infill. The exploded four-bar video plays."],
+    [7,"<b>Fits set in CAD:</b> the arm presses onto the D-shaft; 3.5 mm holes on the 3.1 mm pins."],
+    [8,"<b>Iteration 1 bound,</b> so we trimmed it by hand. That is why iteration 2 has clearance at every joint."],
+    [9,"<b>The straight slot only reached 59° at pin 3,</b> so we redrew it as an arc."]]},
+  6:{title:"Numerical Analysis", img:6, time:"2.5 min", pts:[
+    [1,"<b>Ground link:</b> hinge to shaft is 114.96 mm from the measured offsets."],
+    [2,"<b>Law of cosines:</b> how far each door pin is from the shaft at any door angle. That set the slot and coupler lengths."],
+    [3,"<b>Door pin position:</b> the hinge point plus the pin's offset, rotated by the door angle φ."],
+    [4,"<b>Loop closure:</b> coupler length is fixed, so for each crank angle θ we solve for φ. For the curved slot, the pin stays 85 mm from the moving slot center."],
+    [5,"<b>Grashof:</b> shortest + longest (136.96 mm) is less than the other two (137.67 mm), so the crank turns fully."],
+    [6,"<b>It plays with live θ and φ.</b> The four-bar needs 115.5° of motor turn for 90° of door."],
+    [7,"<b>Table:</b> the max door angle for each tested setup and the motor turn needed to reach it."],
+    [8,"<b>Curved slot sweep:</b> the door hits 90° after only about 51° of motor turn."]]},
+  7:{title:"Results", img:7, time:"2 min + demo", pts:[
+    ["say","Left side is the test setup: motor on the bench supply, every run filmed, door angle measured from the video frames."],
+    [1,"<b>Four-bar row:</b> each photo switches closed to open. Pin 1 reached 111°, pin 2 101°, pin 3 67°."],
+    [2,"<b>Curved-slot row:</b> pin 2 103°, pin 3 87°, pin 4 77°."],
+    ["say","Now demo the curved slot live on the cabinet."],
+    ["hand","“Shad will go through the pass and fail results.”"]]},
+  8:{title:"Table of Results", img:8, time:"2 min", pts:[
+    [1,"<b>The grid fills:</b> six setups, five trials each, every one opened the door past 45°."],
+    [2,"<b>Extra run:</b> four-bar pin 3 with hole 2 also passed, 5 of 5."],
+    [3,"<b>30 of 30</b> required trials passed, plus 5 extra."],
+    [4,"<b>Chart:</b> faded bar is the model, solid bar is what we measured. All within 10.4°, mostly a little low."],
+    [5,"Nothing bound and no run needed a reset."],
+    [6,"<b>Why low:</b> about 0.4 mm of clearance in each joint, plus part flex, is taken up before the door moves."],
+    [7,"<b>Two setups never fully close,</b> as the model predicted: four-bar pin 2 rests near 13°, curved-slot pin 4 near 6°."],
+    ["hand","“Dean will close with our references.”"]]},
+  9:{title:"References and Resources", img:9, time:"1 min", pts:[
+    ["say","The video plays by itself. Talk through the <b>resources</b>: SolidWorks for every part and the virtual tests, Python for the calculations and the angle measurements, the Elegoo printer and bench supply for the build and tests, Blender for the animations. Reports, videos and CAD files are in the team OneDrive."],
+    ["say","References, one sentence: “Our sources were the dynamics and machine-design textbooks, the ISO standards for fits and 3D printing, and Dr. Prigge's project notes.”"],
+    [1,"<b>“Thank you. Questions?”</b>"]]}
+};
+
+const HOW = [
+  "Open the slideshow below and click through your slides once before the 14th.",
+  "Use the PowerPoint desktop app if you can (<b>Open in app</b> or download). The 3D models and videos play best there.",
+  "Each <b>Click</b> below is one press of the right arrow or the clicker. Let each animation finish before the next one.",
+  "Videos start on their own. Do not click to start them.",
+  "Finish with your hand-off line so the next person knows to step up. The same notes are under each slide in the deck."
+];
+
+const $ = s => document.querySelector(s);
+
+function renderPicker(){
+  $("#people").innerHTML = Object.entries(PEOPLE).map(([k,p]) => {
+    const sl = p.slides.map(s => String(s).replace(/[ab]$/,"")).join(", ");
+    return `<button class="person" data-k="${k}"><div class="n">${p.name}</div><div class="s">${p.full}</div><div class="sl">Slide${p.slides.length>1?"s":""} ${sl}</div></button>`;
+  }).join("");
+  $("#people").onclick = e => { const b = e.target.closest(".person"); if(b) choose(b.dataset.k); };
+}
+
+function slideBlock(key){
+  const d = SLIDES[key], n = d.n || key;
+  const pts = d.pts.map(([c,t]) => {
+    const lab = c==="say" ? "Say" : c==="hand" ? "Hand off" : "Click "+c;
+    const cls = c==="say" ? "say" : c==="hand" ? "hand" : "";
+    return `<li><span class="c ${cls}">${lab}</span><span>${t}</span></li>`;
+  }).join("");
+  return `<article class="slide">
+    <a href="img/slide${d.img}.jpg" target="_blank" rel="noopener"><img src="img/slide${d.img}.jpg" alt="Slide ${n}: ${d.title}" loading="lazy"></a>
+    <div><div class="kicker">Slide ${n} of 9</div><h3>${d.title}</h3>
+      <div class="meta">${d.time}</div>
+      <ul class="pts">${pts}</ul>
+      ${d.note ? `<div class="note">${d.note}</div>` : ""}
+    </div></article>`;
+}
+
+function renderMe(k){
+  const p = PEOPLE[k];
+  const order = ORDER.map(o => `<div class="o ${o.who===k?"mine":""}"><b>${o.s}${o.half?o.half:""}</b><span>${PEOPLE[o.who].name}</span></div>`).join("");
+  let blocks = "", prev = null;
+  p.slides.forEach(s => {
+    const n = parseInt(s);
+    if(prev !== null && n - prev > 1) blocks += `<p class="gap">You sit down here. Come back up when Callum says “Shad will go through the pass and fail results.”</p>`;
+    blocks += slideBlock(s); prev = n;
+  });
+  $("#me").innerHTML = `
+    <div class="who enter">
+      <div><div class="kicker">Hi ${p.name}</div><h1>Your part of the presentation</h1>
+        <p>${p.role} You go ${p.when.charAt(0).toLowerCase()+p.when.slice(1)}, ${p.time}.</p></div>
+      <a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a>
+    </div>
+    <div class="kicker" style="margin-bottom:8px">Run order · yours in amber</div>
+    <div class="order">${order}</div>
+    <div class="card how enter"><h2>How to present</h2><ol>${HOW.map(h=>`<li>${h}</li>`).join("")}</ol></div>
+    ${blocks}
+    <div style="text-align:center;margin-top:34px"><a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a></div>`;
+  const nums = p.slides.map(s=>parseInt(s));
+  document.querySelector(".foot").style.setProperty("--p", (Math.max(...nums)/9*100)+"%");
+  $("#pg").textContent = "Slides " + [...new Set(nums)].join(", ");
+}
+
+function show(k){
+  const ok = k && PEOPLE[k];
+  $("#picker").hidden = !!ok; $("#me").hidden = !ok; $("#switch").hidden = !ok;
+  if(ok){ renderMe(k); } else { document.querySelector(".foot").style.setProperty("--p","0%"); $("#pg").textContent=""; }
+  window.scrollTo(0,0);
+}
+function choose(k){ try{localStorage.setItem("presenter",k)}catch(e){} history.replaceState(null,"","#"+k); show(k); }
+$("#switch").onclick = () => { try{localStorage.removeItem("presenter")}catch(e){} history.replaceState(null,"",location.pathname); show(null); };
+
+renderPicker();
+let start = location.hash.slice(1).toLowerCase();
+if(!PEOPLE[start]){ try{ start = localStorage.getItem("presenter") }catch(e){ start = null } }
+show(PEOPLE[start] ? start : null);
+</script>
+</body>
+</html>
