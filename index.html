@@ -244,6 +244,10 @@ function renderMe(k){
   const keyOf = o => o.half ? o.s+o.half : o.s;
   const idx = p.slides.map(sl => ORDER.findIndex(o => keyOf(o)===String(sl)));
   let blocks = "";
+  if(idx[0]>0){
+    const pv = ORDER[idx[0]-1], h = SLIDES[keyOf(pv)].pts.find(x=>x[0]==="hand");
+    blocks += `<p class="gap">Your cue to come up: ${PEOPLE[pv.who].name} says ${h[1]}</p>`;
+  }
   p.slides.forEach((sl,i) => {
     if(i>0 && idx[i]-idx[i-1]>1){
       const between = ORDER.slice(idx[i-1]+1, idx[i]);
@@ -282,7 +286,7 @@ renderPicker();
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase(); if(PEOPLE[h]) choose(h);});
 let start = location.hash.slice(1).toLowerCase();
 if(!PEOPLE[start]){ try{ start = localStorage.getItem("presenter") }catch(e){ start = null } }
-show(PEOPLE[start] ? start : null);
+if(PEOPLE[start]) choose(start); else show(null);
 </script>
 </body>
 </html>
