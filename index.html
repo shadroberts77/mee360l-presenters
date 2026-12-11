@@ -354,7 +354,7 @@ function openEditor(box){
     <textarea id="ta">${escH(cur.join("\n"))}</textarea>
     <div class="row"><button class="btn primary small save">Save for everyone</button><button class="btn ghost small cancel">Cancel</button>
     ${EDITS[k] ? `<button class="btn warn small restore">Restore original</button>` : ""}</div></div>`;
-  const ta = box.querySelector("textarea"); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  const ta = box.querySelector("textarea"); const grow = () => { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 4) + "px"; }; ta.addEventListener("input", grow); grow(); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
   box.querySelector(".cancel").onclick = () => { box.innerHTML = box.dataset.html; };
   const send = async (action, btn) => {
     const say = ta.value.split("\n").map(x => x.trim()).filter(Boolean);
