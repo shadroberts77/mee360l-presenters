@@ -278,7 +278,7 @@ const SLIDES = {
 
 const HOW = [
   "Open the slideshow below and click through your slides once before the 14th.",
-  "Use the PowerPoint desktop app if you can (<b>Open in app</b> or download). The 3D models and videos play best there.",
+  "Use the PowerPoint desktop app if you can (press <b>Download PowerPoint</b>, then open the file). The 3D models and videos play best there.",
   "Each <b>Click</b> box below is one press of the right arrow or the clicker. Let each animation finish before the next one.",
   "Videos start on their own. Do not click to start them.",
   "Each box shows what changes <b>on screen</b>, then what to <b>say</b>. Say it in your own words and look at the audience, not the screen. The exact numbers are on the slides, so you do not need to read them out. Want to change a line? Press <b>Edit</b> on any box; your change saves for the whole team.",
@@ -396,13 +396,13 @@ function renderMe(k){
     <div class="who enter">
       <div><div class="kicker">Hi ${p.name}</div><h1>Your part of the presentation</h1>
         <p>${p.role} You go ${p.when.charAt(0).toLowerCase()+p.when.slice(1)}, ${p.time}.</p></div>
-      <a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a><a class="btn" href="${DECK}?download=1">Download PowerPoint ↓</a></div>
     </div>
     <div class="kicker" style="margin-bottom:8px">Run order · yours in amber</div>
     <div class="order">${order}</div>
     <div class="card how enter"><h2>How to present</h2><ol>${HOW.map(h=>`<li>${h}</li>`).join("")}</ol></div>
     ${blocks}
-    <div style="text-align:center;margin-top:34px"><a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a></div>`;
+    <div style="text-align:center;margin-top:34px"><a class="btn primary" href="${DECK}" target="_blank" rel="noopener">Open the slideshow ↗</a> <a class="btn" href="${DECK}?download=1">Download PowerPoint ↓</a></div>`;
   const nums = p.slides.map(s=>parseInt(s));
   document.querySelector(".foot").style.setProperty("--p", (Math.max(...nums)/9*100)+"%");
   $("#pg").textContent = "Slides " + [...new Set(nums)].join(", ");
